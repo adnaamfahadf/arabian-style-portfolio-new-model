@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Adnaam Fahad F | Arabian Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=El+Messiri:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#0b1c2d;
+    --gold:#d4af37;
+    --sand:#f5e6c8;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* BODY */
+body{
+    background:
+      repeating-linear-gradient(
+        45deg,
+        rgba(212,175,55,0.04) 0,
+        rgba(212,175,55,0.04) 12px,
+        transparent 12px,
+        transparent 24px
+      ),
+      radial-gradient(circle at top,#132d46,var(--bg));
+    color:var(--sand);
+    font-family:'El Messiri',sans-serif;
+    overflow-x:hidden;
+}
+
+/* LANTERN GLOW */
+body::before{
+    content:"";
+    position:fixed;
+    top:-120px;
+    left:50%;
+    width:350px;
+    height:350px;
+    background:radial-gradient(circle,rgba(212,175,55,0.25),transparent 70%);
+    filter:blur(30px);
+    animation:lantern 12s ease-in-out infinite alternate;
+    z-index:-1;
+}
+@keyframes lantern{
+    from{transform:translateX(-250px)}
+    to{transform:translateX(250px)}
+}
+
+/* ===== INTRO CALLIGRAPHY ===== */
+.intro{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    flex-direction:column;
+}
+
+svg{
+    width:260px;
+    margin-bottom:30px;
+    fill:none;
+    stroke:var(--gold);
+    stroke-width:3;
+    stroke-dasharray:1200;
+    stroke-dashoffset:1200;
+    animation:draw 4s ease forwards;
+}
+
+@keyframes draw{
+    to{stroke-dashoffset:0}
+}
+
+.intro h1{
+    font-family:'Cinzel',serif;
+    font-size:3.2rem;
+    color:var(--gold);
+    letter-spacing:3px;
+}
+
+.intro p{
+    margin-top:15px;
+}
+
+/* SECTIONS */
+section{
+    padding:90px 10%;
+}
+
+h2{
+    font-family:'Cinzel',serif;
+    color:var(--gold);
+    font-size:2.3rem;
+    text-align:center;
+}
+
+/* DIVIDER */
+.divider{
+    width:140px;
+    height:3px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    margin:20px auto 40px;
+}
+
+/* GRID & CARDS */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.04);
+    border:2px solid var(--gold);
+    border-radius:45px 45px 12px 12px;
+    padding:30px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    transition:.4s;
+}
+
+.card::after{
+    content:"";
+    position:absolute;
+    inset:-100%;
+    background:linear-gradient(120deg,transparent,rgba(212,175,55,.35),transparent);
+    transition:.6s;
+}
+
+.card:hover::after{inset:0}
+.card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 0 35px rgba(212,175,55,.7);
+}
+
+/* CONTACT LINKS */
+a{color:var(--sand);text-decoration:none}
+a:hover{color:var(--gold)}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:35px;
+    border-top:1px solid rgba(212,175,55,.4);
+    color:#c9b88a;
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal{
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s ease;
+}
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== INTRO ===== -->
+<div class="intro">
+    <!-- Simple Arabic Calligraphy SVG -->
+    <svg viewBox="0 0 500 200">
+        <path d="M50 150 Q250 20 450 150"/>
+        <path d="M100 150 Q250 80 400 150"/>
+        <path d="M200 150 Q250 120 300 150"/>
+    </svg>
+
+    <h1>Adnaam Fahad F</h1>
+    <p>AIML Student • Aspiring AI Engineer</p>
+</div>
+
+<!-- ABOUT -->
+<section class="reveal">
+    <h2>About Me</h2>
+    <div class="divider"></div>
+    <p style="text-align:center;max-width:720px;margin:auto">
+        Passionate AIML student exploring Artificial Intelligence, Machine Learning,
+        robotics, and elegant problem-solving.
+    </p>
+</section>
+
+<!-- SKILLS -->
+<section class="reveal">
+    <h2>Skills</h2>
+    <div class="divider"></div>
+    <div class="grid">
+        <div class="card">C</div>
+        <div class="card">C++</div>
+        <div class="card">Python</div>
+        <div class="card">Java</div>
+        <div class="card">AI & ML</div>
+    </div>
+</section>
+
+<!-- PROJECT -->
+<section class="reveal">
+    <h2>Project</h2>
+    <div class="divider"></div>
+    <div class="grid">
+        <div class="card">
+            <h3>Line Follower Bot</h3>
+            <p style="margin-top:10px">
+                Autonomous robot using sensors & control logic
+                for accurate navigation.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- COMPETITIONS -->
+<section class="reveal">
+    <h2>Competitions Attended</h2>
+    <div class="divider"></div>
+    <div class="grid">
+        <div class="card">
+            <h3>SIH Internal Hackathon</h3>
+            <p>Smart India Hackathon – Internal Round</p>
+        </div>
+        <div class="card">
+            <h3>Conscientia 2025</h3>
+            <p>Indian Institute of Space Science & Technology, Kerala</p>
+        </div>
+        <div class="card">
+            <h3>RASE 2025</h3>
+            <p>Amrita Vishwa Vidyapeetham, Bangalore</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="reveal">
+    <h2>Contact</h2>
+    <div class="divider"></div>
+    <p style="text-align:center;line-height:2">
+        📞 6380705691 <br><br>
+        🔗 <a href="https://www.linkedin.com/in/adnaam-fahad-f" target="_blank">LinkedIn</a> |
+        <a href="https://leetcode.com/u/adnaamfahadf" target="_blank">LeetCode</a> |
+        <a href="https://github.com/adnaamfahadf" target="_blank">GitHub</a>
+    </p>
+</section>
+
+<footer>
+    © 2025 | Adnaam Fahad F
+</footer>
+
+<!-- ===== SCROLL SCRIPT ===== -->
+<script>
+const reveals = document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll', () => {
+    reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+            el.classList.add('active');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
